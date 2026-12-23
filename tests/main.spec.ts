@@ -24,6 +24,8 @@ test.describe('Main Page', { tag: ['@main'] }, () => {
   })
 
   test('can load mobile apps banner', { tag: ['@smoke'] }, async ({ main }) => {
+    await main.scrollToMobileAppsBanner()
+
     await expect(main.googlePlayBanner).toBeVisible()
     await expect(main.appleStoreBanner).toBeVisible()
   })

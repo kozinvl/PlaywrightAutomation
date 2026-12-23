@@ -23,6 +23,11 @@ export abstract class BasePage extends Component {
   public abstract pagePath: string
 
   async open(path?: string) {
+    const continueButton = this.page
+      .getByRole('dialog')
+      .getByRole('button', { name: /^I understand\b/i })
+    await this.page.addLocatorHandler(continueButton, button => button.click())
+
     await this.page.goto(path ?? this.pagePath)
 
     await this.expectLoaded()

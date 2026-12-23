@@ -6,9 +6,6 @@ export class MainPage extends BasePage {
 
   private background = this.page.locator('.bg-background')
   private homeLoadingSpinner = this.page.locator('.loading_home')
-  private demoWarningContinueButton = this.page.getByRole('button', {
-    name: 'I understand & Continue',
-  })
   public readonly navigationBar: { [key: string]: string[] } = {
     tab: this.navigationItems(),
   }
@@ -34,19 +31,11 @@ export class MainPage extends BasePage {
     ]
   }
 
-  async dismissDemoWarningModal(): Promise<void> {
-    try {
-      if (await this.demoWarningContinueButton.isVisible({ timeout: 3000 })) {
-        await this.demoWarningContinueButton.click()
-      }
-    } catch {
-      // The warning modal is optional and can be absent.
-    }
+  async scrollToMobileAppsBanner(): Promise<void> {
+    await this.page.locator('[data-lazy="app"], .ma-stores').scrollIntoViewIfNeeded()
   }
 
   async expectLoaded(): Promise<void> {
-    await this.dismissDemoWarningModal()
-
     await expect(this.background).toBeVisible()
   }
 
